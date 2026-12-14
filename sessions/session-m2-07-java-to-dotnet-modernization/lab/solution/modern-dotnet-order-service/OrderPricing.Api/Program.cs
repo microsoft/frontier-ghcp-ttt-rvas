@@ -5,7 +5,6 @@ builder.Services.AddSingleton<PricingEngine>();
 
 var app = builder.Build();
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapPost("/orders/price", (OrderRequest request, PricingEngine pricing) =>
 {
     try

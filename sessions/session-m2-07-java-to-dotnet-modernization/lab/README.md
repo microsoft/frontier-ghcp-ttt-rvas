@@ -3,7 +3,8 @@
 **Duration:** 2 hours
 
 **Deliverable:** A working .NET 10 order-pricing endpoint, shared contract-test
-output, and an HTTP parity check. Short migration notes are optional.
+output, an HTTP parity check, and a bug-or-contract decision for each edge case
+where Java and .NET differ. Short migration notes are optional.
 
 ## Lab outcome
 
@@ -18,9 +19,9 @@ Keep the scope narrow. Don't migrate the health or sample-order routes.
 | 1 | Run the Java baseline | 15 min |
 | 2 | Extract behavior and architecture | 15 min |
 | 3 | Review the shared contract | 15 min |
-| 4 | Implement the .NET pricing slice | 40 min |
+| 4 | Implement the .NET pricing slice | 35 min |
 | 5 | Add and run contract tests | 20 min |
-| 6 | Compare HTTP behavior | 15 min |
+| 6 | Compare HTTP behavior and edge cases | 20 min |
 
 ## You need
 
@@ -170,48 +171,13 @@ Record these behaviors:
 - overflow handling.
 
 Java details such as `HttpHandler` classes, getters, the hand-written JSON codec,
-and the package layout don't need to survive.
+and the package layout don't need to survive. Look closely at `JsonCodec`, though.
+It parses JSON with regexes, so it can **reject or accept requests in ways the
+pricing rules never intended**. You'll test this in Part 6.
 
-### Optional: map the service with a skill (5 minutes)
-
-On a real service you won't read every file. The
-[`acquire-codebase-knowledge`](https://github.com/github/awesome-copilot/tree/main/skills/acquire-codebase-knowledge)
-skill from awesome-copilot scans a repository and writes seven short documents
-into `docs/codebase/`. It marks anything it can't prove as `[TODO]` or `[ASK USER]`.
-It needs Python 3.8 or later and Git. Check the skill's license and your
-organization's policy before you install it.
-
-Install it as a personal skill, so its own scripts don't show up in the scan:
-
-```bash
-git clone --depth 1 --filter=blob:none --sparse https://github.com/github/awesome-copilot.git /tmp/awesome-copilot
-git -C /tmp/awesome-copilot sparse-checkout set skills/acquire-codebase-knowledge
-mkdir -p ~/.copilot/skills
-cp -R /tmp/awesome-copilot/skills/acquire-codebase-knowledge ~/.copilot/skills/
-```
-
-Start `copilot` in the **working copy root** (`~/copilot-labs/session-m2-07`), not
-inside the Java project. The contract fixture lives in `contracts/`, next to the
-project, and the skill can only cite what it can see. Ask:
-
-```text
-Map the legacy-java-order-service codebase. Focus on architecture and testing only. Don't edit source files.
-```
-
-Then compare its `ARCHITECTURE.md` and `TESTING.md` with your own trace:
-
-1. Which request-path steps did the skill find? Which did it miss?
-2. Does every claim cite a file you can open?
-3. What is marked `[TODO]` or `[ASK USER]`? Do those match your open questions?
-
-Expect many `[TODO]` markers. The project has no README, spec, or CI, so the skill
-has no stated intent to compare with. It also saves a `.codebase-scan.txt` file next
-to the seven documents. Check what it says about the test fixture path and the JSON
-parsing. A test run flagged both.
-
-Treat its output as a draft. **You still decide which behavior to preserve.**
-Delete the generated `docs/` folder and `~/.copilot/skills/acquire-codebase-knowledge`
-when you finish, so they don't end up in the migration.
+To map a larger service with a skill instead of reading every file, see
+[Appendix: map the service with a skill](#appendix-map-the-service-with-a-skill).
+It's optional and not needed for this lab.
 
 ### Review point 1
 
@@ -258,7 +224,8 @@ Before coding, you should be able to tell a partner:
 
 Open `~/copilot-labs/session-m2-07/modern-dotnet-order-service/`. The scaffold has
 `OrderPricing.Api/Program.cs`, `Pricing.cs`, and `OrderPricing.Api.csproj`.
-`Program.cs` already maps `GET /health` and `POST /orders/price`.
+`Program.cs` already maps `POST /orders/price`. The scaffold builds, but
+`PricingEngine.Price` throws `NotImplementedException` until you implement it.
 
 Implement only `PricingEngine.Price` and its private helpers.
 
@@ -327,13 +294,14 @@ cd ~/copilot-labs/session-m2-07/modern-dotnet-order-service
 dotnet new console -n OrderPricing.ContractTests --framework net10.0
 dotnet add OrderPricing.ContractTests/OrderPricing.ContractTests.csproj \
   reference OrderPricing.Api/OrderPricing.Api.csproj
+dotnet sln OrderPricing.slnx add OrderPricing.ContractTests/OrderPricing.ContractTests.csproj
 ```
 
-Update the test project so it copies the shared fixture into its output:
+Add this to `OrderPricing.ContractTests.csproj` so the build copies the shared
+fixture into the output folder:
 
 ```xml
 <ItemGroup>
-  <ProjectReference Include="../OrderPricing.Api/OrderPricing.Api.csproj" />
   <None Include="../../contracts/order-pricing-cases.jsonl"
         Link="contracts/order-pricing-cases.jsonl"
         CopyToOutputDirectory="PreserveNewest" />
@@ -379,7 +347,7 @@ Both should report five passing cases.
 **Checkpoint:** The Java baseline and .NET replacement read the same fixture file
 and agree on every response field.
 
-## Part 6: Compare HTTP behavior (15 minutes)
+## Part 6: Compare HTTP behavior and edge cases (20 minutes)
 
 Keep the Java service on port 8080. Start the .NET API on port 5080:
 
@@ -404,15 +372,45 @@ curl -s -X POST http://localhost:5080/orders/price \
 
 Compare field values. JSON property order and whitespace may differ.
 
-Send one invalid request:
+### Bug or contract?
+
+The five fixtures only cover valid orders. Send the same edge cases to both
+services:
 
 ```bash
-curl -i -X POST http://localhost:5080/orders/price \
-  -H 'Content-Type: application/json' \
-  --data '{"customerTier":"PLATINUM","destination":"DOMESTIC","couponCode":"","items":[{"sku":"SKU-RED","quantity":1,"unitPriceCents":100}]}'
+price() {
+  for port in 8080 5080; do
+    printf '%s: ' "$port"
+    curl -s -w ' (HTTP %{http_code})\n' -X POST "http://localhost:$port/orders/price" \
+      -H 'Content-Type: application/json' --data "$1"
+  done
+}
+
+price '{"customerTier":"PLATINUM","destination":"DOMESTIC","couponCode":"","items":[{"sku":"SKU-RED","quantity":1,"unitPriceCents":100}]}'
+price '{"customerTier":"GOLD","destination":"DOMESTIC","items":[{"quantity":1,"sku":"A","unitPriceCents":100}]}'
+price '{"customerTier":"GOLD","destination":"DOMESTIC","items":[{"sku":"A","quantity":1,"unitPriceCents":-5}]}'
+price '{not json'
 ```
 
-Expect an HTTP 400 response with a clear error.
+The invalid tier should return the same HTTP 400 and message from both. The other
+three requests **probably won't match**. Java's regex parser rejects items whose
+keys come in a different order, and it reports a negative price as a missing item.
+Malformed JSON gets a Java error body and an empty .NET 400.
+
+For each difference, decide:
+
+- **Contract:** callers depend on it. Change the .NET code to match, and add a
+  focused test.
+- **Bug:** Java behaves this way by accident. Keep the .NET behavior and write the
+  decision in `migration-notes.md` or your final notes.
+
+Don't let Copilot make this call. If you can't tell who depends on the behavior,
+record it as an open question for the service owner.
+
+### Review point 4
+
+Show the Java and .NET contract test output, one matching HTTP response, and your
+decision for each edge case that differed.
 
 **Optional next slices.** In `migration-notes.md`, list up to three slices to
 migrate next, such as the sample-order query, health, or error responses. For
@@ -424,15 +422,16 @@ away. Everything you haven't traced stays in Java.
 1. The completed .NET 10 `PricingEngine`.
 2. A package-free .NET contract test executable.
 3. Java and .NET output showing five shared cases passed.
-4. One matching Java and .NET HTTP response, and one .NET HTTP 400 validation example.
-5. Optional: `migration-notes.md` and a line on any Copilot suggestion you rejected.
+4. One matching Java and .NET HTTP response.
+5. A bug-or-contract decision for each edge case where Java and .NET differ.
+6. Optional: `migration-notes.md` and a line on any Copilot suggestion you rejected.
 
 ## Troubleshooting
 
 | Problem | Check |
 | --- | --- |
 | `Permission denied: ./mvnw` | Run `chmod +x mvnw`, then retry |
-| Maven cannot download on first run | Check the network or use the trainer-prepared wrapper cache |
+| Maven cannot download on first run | The wrapper downloads Maven and plugins from Maven Central. Check network access, or run `./mvnw test` once on a connected network before the session |
 | Port 8080 is in use | Set `PORT=8081` for Java and update the request URL |
 | .NET SDK cannot target `net10.0` | Use the Dev Container/Codespaces or install .NET 10 |
 | Contract test cannot find JSONL | Check the `None Include` path and `CopyToOutputDirectory` |
@@ -444,3 +443,37 @@ away. Everything you haven't traced stays in Java.
 
 The reference implementation is in [`solution/`](solution/). Compare behavior and
 test results before formatting.
+
+## Appendix: map the service with a skill
+
+Optional. Use this after the lab, or on a service too large to read file by file.
+
+The
+[`acquire-codebase-knowledge`](https://github.com/github/awesome-copilot/tree/main/skills/acquire-codebase-knowledge)
+skill from awesome-copilot scans a repository and writes short documents into
+`docs/codebase/`. It marks anything it can't prove as `[TODO]` or `[ASK USER]`.
+It needs Python 3.8 or later and Git. Check the skill's license and your
+organization's policy before you install it.
+
+Install it as a personal skill, so its own scripts don't show up in the scan:
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/github/awesome-copilot.git /tmp/awesome-copilot
+git -C /tmp/awesome-copilot sparse-checkout set skills/acquire-codebase-knowledge
+mkdir -p ~/.copilot/skills
+cp -R /tmp/awesome-copilot/skills/acquire-codebase-knowledge ~/.copilot/skills/
+```
+
+Start `copilot` in the working copy root (`~/copilot-labs/session-m2-07`), so the
+skill can see `contracts/`. Ask:
+
+```text
+Map the legacy-java-order-service codebase. Focus on architecture and testing only. Don't edit source files.
+```
+
+Compare its `ARCHITECTURE.md` and `TESTING.md` with your own trace. Which steps did
+it miss? Does every claim cite a file you can open? Do its `[TODO]` and
+`[ASK USER]` items match your open questions? **You still decide which behavior to
+preserve.**
+
+Delete `docs/` and `~/.copilot/skills/acquire-codebase-knowledge` when you finish.

@@ -113,25 +113,10 @@ Ask learners to classify each finding:
 
 Copilot may reproduce Java structure in C#. Behavior tests establish parity.
 
-Optional skill step: Part 2 of the lab shows how to run the
-`acquire-codebase-knowledge` skill from awesome-copilot on the Java project. Use it
-to make one point: a skill can draw the first map of a large codebase fast, but it
-guesses at intent. Ask learners to compare its `ARCHITECTURE.md` and `TESTING.md`
-with their own trace, and to look at what it marked `[TODO]` or `[ASK USER]`.
-
-Run it once before the session. The install needs network access, Python 3.8 or
-later, and Git. Skip the step if the organization restricts third-party skills. The
-lab works without it. The starter has about six Java files, so don't expect the skill
-to save time here. The value is the comparison.
-
-A test run on the starter gave these results:
-
-- The skill traced the request path correctly and cited files.
-- It flagged that `ContractFixtureTest` reads a fixture outside the Java project, so run it from the working copy root.
-- It flagged that `JsonCodec` parses JSON with regexes that depend on key order.
-- It flagged that the negative-price check in `OrderPricingService.validate` can't be reached over HTTP.
-- It left about 36 `[TODO]` markers and one `[ASK USER]` question, because the project has no README or spec.
-- It wrote eight files, not seven, because it also saves the scan output.
+Optional: the lab appendix shows how to run the `acquire-codebase-knowledge` skill
+from awesome-copilot. It isn't part of the timed lab. On six Java files it doesn't
+save time. Mention it for learners who will face larger services, and skip it if
+the organization restricts third-party skills.
 
 ### 3. Use integer money and explicit rounding
 
@@ -171,10 +156,27 @@ without a JSON package. The .NET test executable uses `System.Text.Json`.
 | `gold-international` | international shipping |
 | `round-half-up` | integer rounding |
 
-The fixtures cover shared pricing behavior only. Validation errors and HTTP
-behavior need focused checks.
+The fixtures cover valid orders only. Validation errors and HTTP behavior need
+focused checks.
 
-### 5. Compare Java and .NET (16 minutes)
+### 5. Decide what is a bug and what is contract
+
+Old code has accidental behavior, and callers may depend on it anyway. Here, Java's
+regex `JsonCodec` causes four differences from a typical .NET implementation:
+
+| Request | Java | Typical .NET |
+| --- | --- | --- |
+| Item keys in another order | 400 `at least one item is required` | 200, priced |
+| Negative `unitPriceCents` | 400 `at least one item is required` | 400 `cannot be negative` |
+| `quantity` above 32-bit range | 400 `For input string: "…"` | 400, empty body |
+| Malformed JSON | 400 `missing field: items` | 400, empty body |
+
+None of the five fixtures catch these. Learners find them in lab Part 6 and decide
+for each one: match Java, or keep the .NET behavior and write down why. **Either
+choice is fine if it's written down.** The wrong outcome is a silent change, or
+letting Copilot pick. The reference solution treats all four as parser bugs.
+
+### 6. Compare Java and .NET (16 minutes)
 
 Learners may not know .NET. Walk through five ideas with the side-by-side slides.
 Open `Program.cs` from the scaffold next to `App.java`.
@@ -205,39 +207,13 @@ abstraction, or a repository interface for fixture data. This slice doesn't need
 
 ## Copilot working agreement
 
-Give Copilot a specific route and contract. Don't ask it to infer the business contract.
+Give Copilot a specific route and contract. Don't ask it to infer the business
+contract. The lab has the full prompts:
 
-Inspect:
-
-```text
-Trace POST /orders/price through the Java starter. Return a table with the entry
-point, parsing, validation, pricing rules, response mapping, and tests. Cite file
-and symbol names. Do not propose .NET code yet.
-```
-
-Check behavior:
-
-```text
-Compare the Java pricing code with contracts/order-pricing-cases.jsonl. List the
-calculation order, rounding rule, shipping threshold, accepted values, and any
-behavior not covered by a fixture. Do not change files.
-```
-
-Implement:
-
-```text
-Implement PricingEngine.Price in the .NET 10 scaffold. Preserve the shared JSON
-contract exactly. Use integer cents, checked arithmetic, and platform APIs only.
-Do not add packages or change the endpoint shape.
-```
-
-Review:
-
-```text
-Review the Java and .NET pricing implementations for behavior drift. Focus on
-operation order, rounding, validation, overflow, shipping threshold, tax base,
-and response fields. Return findings before editing.
-```
+- **Inspect:** Part 2, trace `POST /orders/price` without proposing .NET code.
+- **Check behavior:** Part 3, compare the Java code with the fixtures.
+- **Implement:** Part 4, implement `PricingEngine.Price` within stated limits.
+- **Review:** Part 4, review point 3, look for behavior drift without editing.
 
 ### Reject these patterns
 
@@ -316,21 +292,15 @@ Pause the lab at these points.
 3. **Generated change.** Before learners accept Copilot output, ask: Did it add
    packages? Change JSON names? Use floating point? Drop checked arithmetic? Move
    the shipping threshold? Tax shipping?
-4. **Compare test and HTTP results.** Require the Java contract test output, the
-   .NET contract test output, and one matching HTTP response.
+4. **Compare results and edge cases.** Require the Java contract test output, the
+   .NET contract test output, one matching HTTP response, and a bug-or-contract
+   decision for each edge case that differed.
 
-## Migration backlog model
+## Migration backlog
 
-| Priority | Slice | Checks before cutover |
-| --- | --- | --- |
-| P0 | Order pricing | Shared contract cases, validation checks, HTTP comparison |
-| P1 | Sample-order query | Response contract and synthetic catalog checks |
-| P1 | Health and diagnostics | Agreed status contract and operational owner |
-| P2 | Error consistency | Status and JSON error matrix |
-| P2 | Load and concurrency | Measured target and repeatable test |
-
-Learners may list up to three next slices and what must pass before the Java path
-goes. This is optional and the lab doesn't require it.
+The "Plan the next slices" slide shows a sample backlog. Learners may list up to
+three next slices and what must pass before the Java path goes. This is optional
+and the lab doesn't require it.
 
 ## Common mistakes
 
@@ -352,8 +322,9 @@ is the source. Don't regenerate it from the migration.
 ## Lab handoff
 
 Learners run and inspect the Java baseline, review the shared contract cases,
-implement the .NET pricing engine, add package-free contract tests, and compare
-Java and .NET HTTP responses. Migration notes are optional.
+implement the .NET pricing engine, add package-free contract tests, compare Java
+and .NET HTTP responses, and decide how to handle edge cases that differ.
+Migration notes are optional.
 
 **One route must pass the contract and HTTP checks.** The rest of the Java service stays
 until its own slices have contracts and review.

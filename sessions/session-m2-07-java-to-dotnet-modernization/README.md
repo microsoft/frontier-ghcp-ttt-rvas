@@ -25,6 +25,7 @@ database, cloud service, or production data.
 - capture pricing rules in shared contract fixtures;
 - migrate one vertical slice to a .NET 10 Minimal API and keep rounding, validation, shipping, discount, and tax behavior;
 - compare Java and .NET results with repeatable tests;
+- decide whether each legacy quirk is a bug to drop or contract to keep, and write the decision down;
 - list the next slices instead of planning a full rewrite.
 
 ## Scenario

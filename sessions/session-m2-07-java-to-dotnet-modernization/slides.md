@@ -164,28 +164,34 @@ Where a case is missing, **write the gap down** or add the case.
 
 ---
 
-# Map responsibilities, not classes
+# Bug or contract?
 
-| Java | .NET 10 |
-| --- | --- |
-| `HttpHandler` | Minimal API route |
-| Request class with getters | Request record |
-| Service class | Plain class registered for injection |
-| Response class | Response record |
-| Test `main` | Test executable or test project |
+Old code has accidental behavior. Callers may depend on it anyway.
 
-The target can be smaller than the source. Move the job, not the file.
+| Request | Java | Typical .NET |
+| --- | --- | --- |
+| Item keys in another order | 400, "at least one item is required" | 200, priced |
+| Negative unit price | 400, "at least one item is required" | 400, "cannot be negative" |
+| Malformed JSON | 400 with an error body | 400, empty body |
+
+For each difference, match the old behavior or keep the new one and write down why.
+
+**Don't let Copilot decide.**
 
 ---
 
-# Java and .NET, side by side
+# Map responsibilities, not classes
 
 | Idea | Java baseline | .NET 10 |
 | --- | --- | --- |
-| Minimal API | `HttpServer`, one `HttpHandler` per route, body read and written by hand | `app.MapPost(path, lambda)`. The framework binds JSON to a record and injects services. |
-| Vertical slice | Route, parsing, rules, errors, and test | The same unit moves as a whole |
+| Route | `HttpServer`, one `HttpHandler` per route, body read and written by hand | `app.MapPost(path, lambda)`. The framework binds JSON to a record and injects services. |
+| Request and response | Classes with getters | Records |
+| Rules | Service class | Plain class registered for injection |
 | Fixtures as data | A hand-written codec reads each line | `System.Text.Json` reads the same file |
 | Integer arithmetic | `long` math | `long` math, with `checked` to fail on overflow |
+| Tests | Test `main` | Test executable or test project |
+
+The target can be smaller than the source. Move the job, not the file.
 
 ---
 
@@ -306,7 +312,7 @@ var couponDiscount = Percentage(afterTier, 1000);
 
 Only one matches the old behavior. A shared case catches the difference. Reading the code might not.
 
-**Tests catch what a code review misses.**
+**Shared cases catch what reading misses.**
 
 ---
 
@@ -353,22 +359,12 @@ Keep the Java behavior until tests and review support its replacement.
 
 ---
 
-# Environment
-
-Use the repository Dev Container or Codespaces:
-
-- Java 21 compiling Java 8-compatible source
-- Maven 3.9.9 through `mvnw`
-- .NET 10 SDK
-
-Native alternative: JDK 17 or 21, .NET 10 SDK, Git, and `curl`.
-
----
-
 <!-- _class: divider -->
 
 # Lab handoff
 
-Apply the method to the order-pricing route: inspect the Java service, implement the .NET slice, run the shared cases, and compare HTTP responses. Short migration notes are optional.
+Apply the method to the order-pricing route: inspect the Java service, implement the .NET slice, run the shared cases, compare HTTP responses, and decide what to do with edge cases that differ.
+
+Open the repository in its Dev Container or Codespaces. Native setup steps are in the lab.
 
 **Complete one route and show its test results.**

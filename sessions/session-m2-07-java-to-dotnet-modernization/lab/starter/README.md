@@ -25,5 +25,6 @@ curl -X POST http://localhost:8080/orders/price \
   --data '{"customerTier":"GOLD","destination":"DOMESTIC","couponCode":"SAVE10","items":[{"sku":"SKU-RED","quantity":2,"unitPriceCents":1299},{"sku":"SKU-BLUE","quantity":1,"unitPriceCents":2499}]}'
 ```
 
-The .NET scaffold compiles only after you implement `PricingEngine.Price` in
-`modern-dotnet-order-service/OrderPricing.Api/Pricing.cs`.
+The .NET scaffold builds as shipped. `PricingEngine.Price` in
+`modern-dotnet-order-service/OrderPricing.Api/Pricing.cs` throws
+`NotImplementedException` until you implement it.
