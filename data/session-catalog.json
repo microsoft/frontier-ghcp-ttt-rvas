@@ -18,7 +18,7 @@
     },
     {
       "id": "5",
-      "title": "Specification-Driven Frameworks"
+      "title": "Structured Agent Frameworks"
     },
     {
       "id": "6",
@@ -215,7 +215,7 @@
       "slug": "session-m5-02-spec-kit",
       "module": "5",
       "title": "Spec Kit: Specification-Driven Development",
-      "description": "Turn Spec Kit tasks into issues and implement them in stages. Run convergence checks and update the specification when requirements change.",
+      "description": "Specify and clarify a feature with Spec Kit, then implement it in stages. Run convergence checks and update the specification when requirements change.",
       "difficulty": "Advanced",
       "duration_minutes": 210
     },

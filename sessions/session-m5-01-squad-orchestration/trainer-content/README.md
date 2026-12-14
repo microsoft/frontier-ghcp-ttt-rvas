@@ -17,7 +17,7 @@ Learners leave knowing what Squad really is, how a team is defined and remembere
 
 ## Preparation
 
-- Install Squad and the Copilot CLI. Run the whole lab once. **Check the Squad README for your version**: install method, file names, and flags change.
+- Install Squad and the Copilot CLI. Run the whole lab once. Give learners the version you tested (`squad --version`) so they can pin it with `npm install -g @bradygaster/squad-cli@<version>`. **Check the Squad README for your version**: install method, file names, and flags change.
 - Keep a finished `squad-run` project to fall back on. A live run takes minutes and can stall.
 - Open [bradygaster/squad](https://github.com/bradygaster/squad) and its `docs/` folder. Read "What is Squad?", "Memory & Knowledge", "Parallel Work & Models", and "Ralph".
 - Prepare a throwaway GitHub repo with three `squad`-labeled issues for the Ralph demo.
@@ -31,6 +31,8 @@ Learners leave knowing what Squad really is, how a team is defined and remembere
 - A **Scribe** records decisions. **Ralph** watches the work queue. Both are on every team.
 - It is not "a chatbot wearing hats". Each specialist has its own context window and its own memory file.
 - Humans stay accountable. Squad drafts and coordinates. You review and merge.
+
+Show *Three structured agent frameworks* and *Which framework to use*. The same two slides appear in M5-01, M5-02, and M5-03. If you change them, change all three decks. Ask learners which row fits a project they work on.
 
 Ask: "What would you want a team to do that one agent can't?" Collect answers. Come back to them at 0:50.
 
@@ -121,7 +123,7 @@ Show the lab parts. Point at Part 6 (single-agent comparison) and say it's the p
 | 3 | The run takes long. Tell learners to read `routing.md` while they wait. |
 | 4 | The team skipped the shared-file conflict. Ask which agent edited `api.js`. |
 | 5 | A file name differs. Ask learners to list `.squad/` and use what is there. |
-| 6 | Usage numbers are hard to find. Accept request counts or wall-clock time. |
+| 6 | Learners can't find usage numbers. Point them to `/usage` in the Copilot CLI session. If it shows nothing useful, accept wall-clock time. |
 | 7 | `gh` token lacks scope. Check the Squad docs, then use a PAT. |
 
 ## Answer key

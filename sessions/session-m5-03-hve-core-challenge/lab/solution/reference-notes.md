@@ -13,6 +13,6 @@ into `challenge-handoff.md`. Paths vary by HVE version.
 | Approved scope, criteria, and checks | `.copilot-tracking/plans/` |
 | Changed files and validation runs | `.copilot-tracking/changes/` |
 | Findings, verdicts, and review basis | `.copilot-tracking/reviews/` |
-| Advisor and coach output (optional exercise) | Platform output cited by the plan |
+| PRD Builder output (optional exercise) | Platform output cited by the plan |
 | Test and container results | Platform output cited by Implement or Review |
 | Final decision, open risks, next action | `challenge-handoff.md` |

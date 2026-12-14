@@ -43,6 +43,32 @@ An **open-source tool** by Brady Gaster. Not a GitHub product.
 
 ---
 
+# Three structured agent frameworks
+
+| | Squad | Spec Kit | HVE Core |
+| --- | --- | --- | --- |
+| Maintained by | Brady Gaster (community) | GitHub | Microsoft |
+| Core idea | A team of agents with roles and memory | The spec is the contract | Research, plan, implement, review |
+| Main files | `.squad/` | `specs/<feature>/` | `.copilot-tracking/` |
+| You review | Team output and decisions | Spec, analysis, convergence | Each phase, then a final decision |
+
+All three are open source and run on GitHub Copilot.
+
+---
+
+# Which framework to use
+
+| Your situation | Start with |
+| --- | --- |
+| Independent parts, many sessions, or a backlog to triage | **Squad** |
+| Unclear behavior that must be agreed before code | **Spec Kit** |
+| Facts to check before coding, and a review after each phase | **HVE Core** |
+| A small, clear change | **One agent**, no framework |
+
+A framework adds files, steps, and tokens. Use one when it fixes a problem you can name.
+
+---
+
 # The team
 
 | Role | Job |

@@ -12,16 +12,60 @@ footer: 'Session M5-03: HVE Core Challenge'
 
 From product intent to reviewed code
 
+Session M5-03 | 4 hours
+
+---
+
+<!-- _class: agenda -->
+
+# Agenda
+
+| Segment | Time |
+| --- | --- |
+| What HVE is, and how it compares | 12 min |
+| RPI and file as interface | 15 min |
+| Direct and combined RPI | 8 min |
+| Optional: customization and product agents | 12 min |
+| Install, fast checks, and lab handoff | 13 min |
+
 ---
 
 # What HVE is
 
-Hypervelocity Engineering is a structured engineering framework for GitHub Copilot.
+Hypervelocity Engineering (HVE) Core is an open-source Microsoft library of
+agents, skills, and instructions for GitHub Copilot.
 
-It gives agent work defined roles, standards, human review gates, and
-saved phase files.
+**The problem it solves:** an agent asked to build something writes plausible
+code at once. It guesses at patterns it never checked.
 
-Command names change between versions. **Check the HVE Core README for your version.**
+HVE splits the work into phases. Research can't write code, so it has to find
+what's true. **You review each phase's file before the next one starts.**
+
+---
+
+# Three structured agent frameworks
+
+| | Squad | Spec Kit | HVE Core |
+| --- | --- | --- | --- |
+| Maintained by | Brady Gaster (community) | GitHub | Microsoft |
+| Core idea | A team of agents with roles and memory | The spec is the contract | Research, plan, implement, review |
+| Main files | `.squad/` | `specs/<feature>/` | `.copilot-tracking/` |
+| You review | Team output and decisions | Spec, analysis, convergence | Each phase, then a final decision |
+
+All three are open source and run on GitHub Copilot.
+
+---
+
+# Which framework to use
+
+| Your situation | Start with |
+| --- | --- |
+| Independent parts, many sessions, or a backlog to triage | **Squad** |
+| Unclear behavior that must be agreed before code | **Spec Kit** |
+| Facts to check before coding, and a review after each phase | **HVE Core** |
+| A small, clear change | **One agent**, no framework |
+
+A framework adds files, steps, and tokens. Use one when it fixes a problem you can name.
 
 ---
 
@@ -35,6 +79,8 @@ Command names change between versions. **Check the HVE Core README for your vers
 | Plan | `/rpi-plan` | Tasks, acceptance criteria, checks, critique |
 | Implement | `/rpi-implement` | Code and a changes log |
 | Review | `/rpi-review` | Per-criterion verdicts and a decision |
+
+`/rpi-refine` is an optional second review. It lists what you could remove or simplify.
 
 Follow-up sends defects to Implement, decision gaps to Plan, and missing facts to
 Research.
@@ -106,7 +152,7 @@ The human still decides: approve, request changes, or pause.
 
 # Direct and combined RPI
 
-| | Direct prompts | Combined `/rpi task="..."` |
+| | Direct prompts | Combined `/rpi` or **RPI Agent** |
 |-|----------------|----------------------------|
 | You type | One prompt per phase | One prompt for the task |
 | Approval | You approve each phase | Depends on the mode you pick |
@@ -157,17 +203,37 @@ Then find one plan, code, or review change it caused.
 
 ```text
 Business idea
-  → BRD Builder / Product Manager Advisor / PRD Builder
-  → Agile Coach
+  → BRD Builder (why)
+  → PRD Builder (what, with stories and criteria)
   → RPI
   → reviewed code
 ```
 
 **BRD**: business requirements, why the business wants this. **PRD**: product
-requirements, what the product must do. `@BRD Builder` and `@PRD Builder` write them.
+requirements, what the product must do.
 
-Product Manager Advisor tests value and assumptions. Agile Coach turns intent into
-a user story and acceptance criteria. The lab starts from a supplied product intent.
+PRD Builder also tests value and assumptions and writes Given/When/Then criteria.
+Older versions split this across Product Manager Advisor and Agile Coach.
+The lab starts from a supplied product intent.
+
+---
+
+# Install and check HVE Core
+
+```bash
+copilot plugin marketplace add microsoft/hve-core
+copilot plugin install hve-core@hve-core
+```
+
+VS Code picks up plugins the Copilot CLI installs. **Install one way only.**
+
+| Check | Where |
+| --- | --- |
+| Chat title starts with **Copilot**, not Local | VS Code |
+| **RPI Agent** is in the agent picker | VS Code |
+| `/` shows `/hve-core:rpi-research` | VS Code and Copilot CLI |
+
+Add `.copilot-tracking/` to `.gitignore`. **Check the HVE Core docs for your version.**
 
 ---
 
@@ -200,8 +266,15 @@ Leave out copied phase text and command output. The next reader opens the files.
 
 ---
 
-# In the lab
+# Lab handoff
 
-You run direct Research and Plan, then Implement and Review, then compare with combined `/rpi`.
-The task is `POST /api/decisions`, built inside the supplied product intent and API contract.
-Optional, before Implement: add repository context, an `applyTo` instruction, and a custom reviewer.
+| Stage | Work |
+| --- | --- |
+| Set up | Install HVE Core, copy the starter, run the tests |
+| 1 | Direct Research and Plan. Approve the plan |
+| 4 | Implement and Review `POST /api/decisions` |
+| Compare | Direct versus combined `/rpi` |
+| Optional 2 and 3 | Customization, PRD Builder |
+| Optional 5 | Same task, one agent, no HVE |
+
+You end with a decision: **approve, request changes, or pause**.

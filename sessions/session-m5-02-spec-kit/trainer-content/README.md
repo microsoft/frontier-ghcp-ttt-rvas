@@ -23,7 +23,7 @@ segments moving so the demonstration and lab handoff get the last eight minutes.
 
 ## Prepare
 
-- Install Spec Kit v1.4.0 (latest on 12 November 2026) and check the [releases page](https://github.com/github/spec-kit/releases) for newer ones. If you change the tag, rerun the lab first.
+- Install `uv` and Spec Kit v1.4.0 (tested on 12 November 2026; newer releases exist) and check the [releases page](https://github.com/github/spec-kit/releases) for newer ones. If you change the tag, rerun the lab first.
 - Check that `/speckit-github-taskstoissues` exists in your install. It comes from the opt-in GitHub extension (`specify extension add github`). If it doesn't, tell learners to skip Part 4.
 - Prepare an initialized copy of the archive-task starter. Run its tests first so learners see the baseline.
 - Check that the training repository allows issue creation.
@@ -42,20 +42,24 @@ request is a starting point*, and *Resolve decisions before implementation*
 
 ### 0:06 to 0:18: Spec Kit project and artifact model
 
-**Slides:** *What Spec Kit provides*, *Initialize an existing project*, *Two
+**Slides:** *What Spec Kit provides*, *Three structured agent frameworks*, *Which
+framework to use*, *What Spec Kit costs*, *Initialize an existing project*, *Two
 artifact scopes*, *Four terms and one file layout*, and *The full workflow*
 
-1. **Separate the three layers.** The CLI creates the project structure, the
+1. **Compare the frameworks (2 min).** The two comparison slides appear in M5-01,
+   M5-02, and M5-03. If you change them, change all three decks. Ask learners which
+   row fits a project they work on, then show what Spec Kit costs and when to skip it.
+2. **Separate the three layers.** The CLI creates the project structure, the
    generated skills guide the workflow, and the feature artifacts hold the work.
-2. **Show initialization as a reviewed change.** Explain `--here`, `--force`, and
+3. **Show initialization as a reviewed change.** Explain `--here`, `--force`, and
    `--integration copilot`, then show the generated diff. `--force` allows
    initialization in a non-empty directory. It doesn't accept every generated file.
-3. **Distinguish scopes.** The constitution applies to the project. The
+4. **Distinguish scopes.** The constitution applies to the project. The
    specification, plan, design files, checklists, and tasks belong to one feature.
-4. **Define the four terms.** Constitution, convergence, idempotent, and skill.
+5. **Define the four terms.** Constitution, convergence, idempotent, and skill.
    Say that `/speckit-plan` runs the instructions in `.github/skills/speckit-plan/`.
    Open that file so learners see a command is just a Markdown instruction file.
-5. **Walk through the workflow once.** Clarification, checklist review, and
+6. **Walk through the workflow once.** Clarification, checklist review, and
    analysis are optional gates for ambiguity or risk.
 
 **Check:** Learners can say where project principles live and where feature
@@ -123,7 +127,9 @@ GitHub Issues*
 
 **Slides:** *Install Spec Kit*, *Prepared demonstration*, and *Lab handoff*
 
-1. **Install a pinned release.** The lab uses v1.4.0. A disconnected environment needs the
+1. **Install a pinned release.** The lab uses v1.4.0. Show where learners type
+   `/speckit-*` commands: VS Code Copilot Chat in agent mode or a Copilot CLI session
+   in the project root. A disconnected environment needs the
    official air-gapped package prepared beforehand.
 2. **Run the convergence demo.** Prepare an implementation that hides archived
    tasks by default but has no test for `include_archived=True`. Run the existing
@@ -131,7 +137,8 @@ GitHub Issues*
    test, rerun the suite, and converge again.
 3. **Hand off.** Learners initialize the project, define archive behavior, plan,
    implement in stages, and converge. Learners who finish early convert tasks to
-   issues and add restore behavior. Reveal `change-request.md` only then.
+   issues and add restore behavior. Reveal `change-request.md` only then. Part 8
+   asks them to build the same feature with one agent and compare.
 
 **Final message:** Passing tests and satisfying the accepted specification are
 different things.

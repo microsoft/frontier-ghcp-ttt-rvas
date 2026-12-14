@@ -11,7 +11,7 @@
 Add task archiving to a small Python project. You implement it in stages and
 use convergence review to find missing work.
 
-Parts 1, 2, 3, 5, and 6 take about 1 hour 45 minutes. Parts 4 and 7 are **optional**.
+Parts 1, 2, 3, 5, and 6 take about 1 hour 45 minutes. Parts 4, 7, and 8 are **optional**.
 Do them with the time that remains.
 
 | Part | Work | Time |
@@ -23,6 +23,7 @@ Do them with the time that remains.
 | 5 | Implement in stages and run tests | 25 min |
 | 6 | Converge the archive implementation | 15 min |
 | 7 | Optional: evolve the living specification (restore) | 30 min |
+| 8 | Optional: compare with one agent and no Spec Kit | 20 min |
 
 ## Terms you will see
 
@@ -33,26 +34,59 @@ Do them with the time that remains.
 
 ## Before you start
 
-You need Python 3.10 or later, Git, GitHub Copilot, and `uv`. Part 4 also needs a GitHub training
-repository where you can create issues. For a disconnected environment, the
-instructor prepares the official Spec Kit air-gapped package beforehand.
+You need:
+
+- Python 3.10 or later and Git;
+- GitHub Copilot in VS Code or the Copilot CLI;
+- `uv`, the Python tool installer that installs the `specify` command;
+- for Part 4 only, a GitHub repository where you can create issues.
+
+If `uv --version` fails, install it:
+
+```bash
+# macOS and Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+```powershell
+# Windows PowerShell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Open a new terminal afterward. See the [uv install guide](https://docs.astral.sh/uv/getting-started/installation/)
+for other options. For a disconnected environment, the instructor prepares the
+official Spec Kit air-gapped package beforehand.
+
+**Where to run `/speckit-*` commands:** in VS Code Copilot Chat in agent mode, or
+in a Copilot CLI session started from the project root. Both read the skills in
+`.github/skills/`. Run shell commands such as `specify` and `python` in a terminal.
 
 ## Part 1: Prepare and initialize the project (15 minutes)
 
-Copy the starter into the instructor-provided GitHub training repository:
+Create a local project. Run these commands from the root of this curriculum
+repository:
 
 ```bash
-cp -R sessions/session-m5-02-spec-kit/lab/starter/archive-task/. <training-repository>/
-cd <training-repository>
+mkdir -p ~/copilot-labs/session-m5-02
+cp -R sessions/session-m5-02-spec-kit/lab/starter/archive-task ~/copilot-labs/session-m5-02/
+cd ~/copilot-labs/session-m5-02/archive-task
+printf '__pycache__/\n.venv/\n' > .gitignore
+git init
 git add .
 git commit -m "Start Spec Kit archive-task lab"
+git tag lab-start
 python -m unittest discover -s tests -v
 ```
+
+If your instructor gave you a training repository instead, clone it, copy the
+contents of `archive-task/` into it, and run the same `.gitignore`, commit, and
+tag steps.
 
 The two starter tests should pass. Read `feature-request.md`, but do not open
 `change-request.md` yet.
 
-Install Spec Kit v1.4.0. If your instructor gave you a different tag, use that one:
+Install Spec Kit. This lab was tested with v1.4.0 on 12 November 2026. Newer
+releases exist. If your instructor gave you a different tag, use that one:
 
 ```bash
 export SPECKIT_TAG='v1.4.0'
@@ -177,6 +211,12 @@ specify extension add github
 ```
 
 If the extension isn't available, skip this part. Parts 5 and 6 don't depend on it.
+
+A local project has no GitHub remote. Create a private one first:
+
+```bash
+gh repo create archive-task-speckit --private --source . --push
+```
 
 Commit and push the artifacts so far:
 
@@ -303,9 +343,42 @@ preserved, repeated requests idempotent, unknown IDs raise `TaskNotFoundError`,
 and restored tasks return to the default list. If convergence appends work, repeat
 the implement and converge loop.
 
+## Part 8 (optional): Compare with one agent (20 minutes)
+
+Spec Kit costs files, steps, and AI credits. This part shows what you got for them.
+Before you start, run `/usage` in your Copilot CLI session, or check your Copilot
+usage in VS Code, and note the AI credits (or premium requests) used so far.
+
+Commit your Spec Kit work, then start a branch from the `lab-start` tag:
+
+```bash
+git add -A
+git commit -m "Spec Kit archive result"
+git switch -c one-agent lab-start
+```
+
+Ask plain Copilot, with no `/speckit-*` command, to build the feature:
+
+```text
+Implement feature-request.md. Add tests. Run python -m unittest discover -s tests -v.
+```
+
+Compare the two results in `comparison.md`:
+
+| Question | Spec Kit | One agent |
+| --- | --- | --- |
+| Which of the six clarified decisions from Part 2 does the code handle? | | |
+| Is there a test that lists archived tasks on request? | | |
+| Did it add anything the request didn't ask for? | | |
+| Time spent | | |
+| AI credits or premium requests used | | |
+
+Switch back with `git switch -` when you finish. Keep the branch if you want to show it.
+
 ## Final deliverable
 
 1. A constitution, a specification, a plan, and tasks for archive behavior.
 2. Working archive behavior with passing tests.
 3. A final **Converged** result.
 4. Optional: GitHub Issues from the task list, and restore behavior with its own **Converged** result.
+5. Optional: `comparison.md` from Part 8.

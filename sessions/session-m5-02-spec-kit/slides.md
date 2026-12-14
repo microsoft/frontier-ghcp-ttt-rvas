@@ -71,6 +71,46 @@ decision.**
 
 ---
 
+# Three structured agent frameworks
+
+| | Squad | Spec Kit | HVE Core |
+| --- | --- | --- | --- |
+| Maintained by | Brady Gaster (community) | GitHub | Microsoft |
+| Core idea | A team of agents with roles and memory | The spec is the contract | Research, plan, implement, review |
+| Main files | `.squad/` | `specs/<feature>/` | `.copilot-tracking/` |
+| You review | Team output and decisions | Spec, analysis, convergence | Each phase, then a final decision |
+
+All three are open source and run on GitHub Copilot.
+
+---
+
+# Which framework to use
+
+| Your situation | Start with |
+| --- | --- |
+| Independent parts, many sessions, or a backlog to triage | **Squad** |
+| Unclear behavior that must be agreed before code | **Spec Kit** |
+| Facts to check before coding, and a review after each phase | **HVE Core** |
+| A small, clear change | **One agent**, no framework |
+
+A framework adds files, steps, and tokens. Use one when it fixes a problem you can name.
+
+---
+
+# What Spec Kit costs
+
+| Cost | Example |
+| --- | --- |
+| More files to review | Constitution, spec, plan, tasks, checklists |
+| More steps | About eight commands before the feature is done |
+| More AI credits | Each step is a model run |
+
+**Skip it** for a typo, a one-line fix, or a change whose behavior nobody disputes.
+
+**Use it** when two people could read the request and build different things.
+
+---
+
 # Initialize an existing project
 
 ```bash
@@ -392,7 +432,7 @@ The command comes from Spec Kit's opt-in GitHub extension. Install it with
 
 # Install Spec Kit
 
-Install a pinned release. This session uses v1.4.0, the latest on 12 November 2026. Check the [releases page](https://github.com/github/spec-kit/releases) before you teach:
+Install a pinned release with `uv`, the Python tool installer. This session was tested with v1.4.0 on 12 November 2026, and newer releases exist. Check the [releases page](https://github.com/github/spec-kit/releases) before you teach:
 
 ```bash
 export SPECKIT_TAG='v1.4.0'
@@ -401,8 +441,9 @@ uv tool install specify-cli --force \
 specify version
 ```
 
-Disconnected environments need the official air-gapped package prepared on a
-connected machine.
+Run `/speckit-*` commands in VS Code Copilot Chat (agent mode) or a Copilot CLI
+session in the project root. Disconnected environments need the official
+air-gapped package prepared on a connected machine.
 
 ---
 
@@ -433,7 +474,8 @@ You will:
 6. Implement in stages and run the unit tests.
 7. Converge until the artifacts and code agree.
 
-Optional, with time left: convert tasks into GitHub Issues, and add
-restore behavior through the living specification.
+Optional, with time left: convert tasks into GitHub Issues, add restore
+behavior through the living specification, or build the same feature with one
+agent and compare.
 
 **The lab ends with working code, passing tests, and a final convergence result.**

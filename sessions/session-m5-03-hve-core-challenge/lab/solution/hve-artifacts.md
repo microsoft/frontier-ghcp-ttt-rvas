@@ -1,5 +1,5 @@
 ---
-description: "Trainer reference for the HVE RPI, customization, product, and Agile artifact chain"
+description: "Trainer reference for the HVE RPI, customization, and PRD Builder artifact chain"
 ---
 
 # HVE artifact reference
@@ -29,8 +29,8 @@ record the paths and decisions produced by their own HVE run.
 | Container | `Dockerfile`, `.dockerignore`, container test | Tested source reaches non-root runtime |
 | Review | HVE review artifact | Human chooses approve, request changes, or pause |
 
-The plan or critique should record any difference between research, Product
-Manager Advisor, Agile Coach, and the approved implementation path.
+The plan or critique should record any difference between research, PRD
+Builder, and the approved implementation path.
 
 ## Customization reference
 
@@ -41,13 +41,13 @@ Manager Advisor, Agile Coach, and the approved implementation path.
 
 Activation is proven when a later artifact cites or applies one of those rules.
 
-## Product and Agile reference
+## PRD Builder reference
 
-Product Manager Advisor should recommend an experiment with a defined scope. The intended value
+PRD Builder should recommend an experiment with a defined scope. The intended value
 is faster, more consistent capture of decisions. Adoption and long-term retention
 remain assumptions, and a human must decide who owns decision quality.
 
-Agile Coach should produce a story similar to:
+It should also produce a story similar to:
 
 > As a technical lead, I want to submit a structured engineering decision so that
 > the team can capture its context and chosen direction while they are fresh.

@@ -1,6 +1,6 @@
 # Session M5-02: Spec Kit: Specification-driven development
 
-**Module:** Specification-Driven Frameworks
+**Module:** Structured Agent Frameworks
 
 **Difficulty:** Advanced
 
@@ -26,6 +26,19 @@ The lab uses Spec Kit's real project model:
 
 `specify init` generates the Copilot skills. Each skill is a folder under `.github/skills/` with instructions for one slash command, so `/speckit-plan` runs the instructions in `.github/skills/speckit-plan/`.
 
+## Which framework to use
+
+Module 5 teaches three frameworks. Each one solves a different problem.
+
+| Your situation | Start with |
+| --- | --- |
+| Independent parts, many sessions, or a backlog to triage | [Squad](../session-m5-01-squad-orchestration/README.md) |
+| Unclear behavior that must be agreed before code | [Spec Kit](../session-m5-02-spec-kit/README.md) |
+| Facts to check before coding, and a review after each phase | [HVE Core](../session-m5-03-hve-core-challenge/README.md) |
+| A small, clear change | One agent, no framework |
+
+A framework adds files, steps, and tokens. Use one when it fixes a problem you can name.
+
 ## Learning outcomes
 
 - Initialize Spec Kit in an existing repository and inspect the generated files.
@@ -35,16 +48,17 @@ The lab uses Spec Kit's real project model:
 - Explain constitution, convergence, and idempotent in your own words.
 - Optional: convert generated tasks into GitHub Issues.
 - Optional: evolve a living specification and update the plan, tasks, and code to match.
+- Optional: compare the result with one agent and no Spec Kit.
 - Explain which files come from Spec Kit and which records belong to the team.
 
 ## You need
 
-Python 3.10 or later, Git, `uv`, and GitHub Copilot. The optional issue-conversion part also needs a GitHub training repository where you can create issues. For disconnected environments, prepare the official
+Python 3.10 or later, Git, `uv`, and GitHub Copilot in VS Code or the Copilot CLI. If you don't have `uv`, follow the [uv install guide](https://docs.astral.sh/uv/getting-started/installation/). The optional issue-conversion part also needs a GitHub training repository where you can create issues. For disconnected environments, prepare the official
 air-gapped package before the session.
 
 ## Install
 
-This session uses Spec Kit v1.4.0, the latest release on 12 November 2026. Check [github/spec-kit releases](https://github.com/github/spec-kit/releases) before the session. If you change the tag, run the lab once first, because command names and generated files change between releases.
+This session was tested with Spec Kit v1.4.0 on 12 November 2026. Newer releases exist. Check [github/spec-kit releases](https://github.com/github/spec-kit/releases) before the session. If you change the tag, run the lab once first, because command names and generated files change between releases.
 
 ```bash
 export SPECKIT_TAG='v1.4.0'

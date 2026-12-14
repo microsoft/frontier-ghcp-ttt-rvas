@@ -198,7 +198,7 @@ nav:
         - Overview: sessions/session-m4-03-cicd-debugging-autofix/README.md
         - Lab: sessions/session-m4-03-cicd-debugging-autofix/lab/README.md
         - Trainer Guide: sessions/session-m4-03-cicd-debugging-autofix/trainer-content/README.md
-    - Module 5 — Specification-Driven Frameworks:
+    - Module 5 — Structured Agent Frameworks:
       - "M5-01 — Brady's Squad":
         - Overview: sessions/session-m5-01-squad-orchestration/README.md
         - Lab: sessions/session-m5-01-squad-orchestration/lab/README.md

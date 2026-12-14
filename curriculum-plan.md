@@ -12,7 +12,7 @@ Module 2: Copilot in Practice ────────── Intermediate to Adv
 Module 3: Agentic Workflows ──────────── Advanced, 5 sessions
     │
     ├── Module 4: DevOps & Infrastructure ── 3 sessions, needs Module 1 and M2-01 to M2-02
-    ├── Module 5: Specification-Driven Frameworks ── 3 sessions (Squad, Spec Kit, HVE)
+    ├── Module 5: Structured Agent Frameworks ── 3 sessions (Squad, Spec Kit, HVE)
     └── Module 6: Advanced Topics & Capstone ── 2 sessions
 
 Module 7: Product and Delivery Teams ─── Beginner to Intermediate, 6 sessions
@@ -87,7 +87,7 @@ All Module 4 sessions need M1-01 to M1-03 and M2-01 to M2-02.
 | Session M4-02 | [Infrastructure as Code with Copilot](sessions/session-m4-02-iac-with-copilot/README.md) | M4-01 | 2 hrs 30 min |
 | Session M4-03 | [CI/CD Pipeline Debugging & Agentic Remediation](sessions/session-m4-03-cicd-debugging-autofix/README.md) | M4-01 | 3 hrs |
 
-### Module 5: Specification-Driven Frameworks
+### Module 5: Structured Agent Frameworks
 
 | Session | Title | Prerequisites | Time |
 | --- | --- | --- | --- |

@@ -17,8 +17,8 @@ Complete these stages in order:
 2. **Optional: customize HVE for the repository.** Add repository context, a targeted
   JavaScript/API coding instruction, and a Decision API Reviewer agent with a defined scope.
   Check that each one is active and changed a later plan, implementation, or review.
-3. **Optional: refine the product intent.** Use Product Manager Advisor to test value,
-  assumptions, priority, and non-goals. Use Agile Coach to produce one user story,
+3. **Optional: refine the product intent.** Use PRD Builder to test value,
+  assumptions, priority, and non-goals, and to produce one user story,
   acceptance criteria, and exclusions. Update the HVE plan when needed.
 4. **Implement and review.** Run HVE Implement and Review against the approved plan.
   Validate the API and container, inspect the changes and review artifacts, and
@@ -34,8 +34,7 @@ decision to approve, request changes, or pause.
 
 For the optional exercises, add `.github/copilot-instructions.md`,
 `.github/instructions/javascript-api.instructions.md`,
-`.github/agents/decision-api-reviewer.agent.md`, and the Product Manager Advisor and
-Agile Coach outputs.
+`.github/agents/decision-api-reviewer.agent.md`, and the PRD Builder output.
 
 ## Implementation slice
 

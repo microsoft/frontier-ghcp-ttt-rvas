@@ -18,7 +18,8 @@ first. When local downloads are restricted, do not install packages. Use existin
 dependencies or ask the trainer to run the approved remote container build.
 
 The baseline test checks `GET /health`. The challenge endpoint is intentionally
-absent. Read `../challenge-brief.md` before changing the service.
+absent. Read the challenge brief (`challenge/challenge-brief.md` after lab setup) before
+changing the service.
 
 ## Expected baseline
 

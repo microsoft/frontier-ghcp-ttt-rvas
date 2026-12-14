@@ -25,7 +25,7 @@ Review only the decision-create feature after HVE implementation.
 3. Check that state is isolated per app instance and errors expose no stack trace.
 4. Check that the runtime image uses tested source, production dependencies, a
    non-root user, and the health endpoint.
-5. Compare implementation with the Product Manager Advisor and Agile Coach outputs.
+5. Compare implementation with the PRD Builder story and criteria, if they exist.
 
 ## Response format
 

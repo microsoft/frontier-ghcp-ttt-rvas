@@ -42,6 +42,11 @@ npm install -g @bradygaster/squad-cli@latest
 squad --version
 ```
 
+If your instructor gave you a tested version, install that one instead, for
+example `npm install -g @bradygaster/squad-cli@<version>`. Squad changes often, and
+the lab's file names match the version your instructor tested. Write the
+`squad --version` output at the top of `notes.md`.
+
 Other methods (Homebrew, WinGet, an install script) are in the Squad README. **Check the Squad README for your version** if the command or the Node.js requirement has changed.
 
 Create the Squad files:
@@ -172,7 +177,7 @@ Open these. If one is missing, check the Squad README for your version.
 
 Now separate **what the product requires** from **what this run chose**. Squad defines the folder layout, the roster, routing, charters, and decisions. The agent names, the routing rows, the decision wording, and the error format are this run's choices. Don't copy them into another project as if they were required.
 
-Check the cost. The Squad CLI documents `squad cost`, but also says hosts that run the coordinator themselves, such as the Copilot CLI, don't write its usage ledger. Use the Copilot CLI's own usage view (check the current Copilot CLI docs for the command) and note the total for the run.
+Check the cost. In the Copilot CLI session that ran the team, type `/usage`. Note the AI credits (or premium requests) and the tokens for the run. `squad cost` doesn't help here: the Copilot CLI runs the coordinator itself, so Squad's usage ledger stays empty.
 
 **Checkpoint:** You can point to one decision, one history entry, and one orchestration entry, and say which agent wrote each.
 
@@ -185,7 +190,7 @@ git switch main && git switch -c single-agent
 copilot --yolo
 ```
 
-Paste the same four-part task. Record wall-clock time and the usage total.
+Paste the same four-part task. When it finishes, type `/usage` and record the AI credits (or premium requests), tokens, and wall-clock time.
 
 Then compare the two branches:
 
@@ -198,7 +203,7 @@ Fill in this table in `notes.md`:
 | | Squad | One agent |
 | --- | --- | --- |
 | Time to finish | | |
-| Usage (tokens or requests) | | |
+| `/usage`: AI credits or requests, tokens | | |
 | Tests pass | | |
 | Both routes edits present in `api.js` | | |
 | README matches the code | | |
