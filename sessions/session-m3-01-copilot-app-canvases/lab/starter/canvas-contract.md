@@ -1,15 +1,15 @@
-# Delivery-readiness canvas contract
+# Task board canvas contract
 
 ## Purpose
 
-Track synthetic work items until a reviewer can inspect the evidence and decide whether each item is ready.
+Track made-up work items until a reviewer can check each item's evidence and decide whether it's ready.
 
-## Shared state
+## Board data
 
 | Field | Type | Rule |
 | --- | --- | --- |
-| `id` | string | Stable synthetic ID; cannot be changed |
-| `item` | string | Short synthetic work-item name |
+| `id` | string | Fixed ID; can't be changed |
+| `item` | string | Short work-item name |
 | `status` | enum | `planned`, `in-progress`, `review`, or `ready` |
 | `reviewFlag` | boolean | Set when a reviewer must inspect the item |
 | `evidence` | string | Required before status can become `ready` |
@@ -31,11 +31,13 @@ Track synthetic work items until a reviewer can inspect the evidence and decide 
 - Reject an item ID that is not present.
 - Reject a status outside the allowed set.
 - Reject `ready` when evidence is empty.
-- Keep state unchanged after a rejected action.
+- Change nothing when an action is rejected.
+- Name the failed rule in every rejection message.
+- Status order is not enforced. Any allowed status can replace any other.
 
 ## Boundary
 
-- Data: synthetic examples from `prepared-items.json`.
+- Data: made-up items from `prepared-items.json`.
 - External systems: none.
 - External writes: none.
 - Dependencies: review any generated package before use.

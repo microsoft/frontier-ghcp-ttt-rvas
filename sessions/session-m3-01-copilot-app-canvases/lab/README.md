@@ -1,103 +1,85 @@
-# Session M3-01 lab: Build and review a canvas contract
+# Session M3-01 lab: Review a canvas contract and build the canvas
 
 ## Objective
 
-Use one synthetic delivery-readiness contract from setup through handoff. Create the canvas in the Copilot app from the contract. Make a visible change and an agent-requested change to the same state. Check that an invalid change is rejected, then recover without changing the rule.
+Check a one-page spec, the **contract**, for a small task board with three made-up work items. Then ask the Copilot app to build the board as a canvas. You and Copilot each change one item. Then try to mark an item `ready` without proof of work (the `evidence` field), in the panel and through Copilot. **Both must refuse.** Add the proof and try again.
 
-You need the Copilot app and `/create-canvas`. Use synthetic data only. Canvas extensions are new, so check the [current docs](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-canvas-extensions) if a step differs from what you see.
+You need the Copilot app and `/create-canvas`. Use only the made-up data supplied. Canvas extensions are new, so check the [current docs](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-canvas-extensions) if a step differs from what you see.
 
 ## Deliverables
 
-1. Your completed `canvas-contract.md`.
-2. The generated extension location.
-3. A final state that matches the accepted transitions.
+1. Your answers to the four contract review questions.
+2. The generated extension location and scope.
+3. A record of two accepted changes, the two refusals (panel and Copilot), and the fix.
+4. A final board that matches `solution/final-state.json`.
 
-## Setup (optional)
+## Setup
 
-The local tests are **scaffolding**: hand-built JavaScript that checks this exercise's rules. They don't test Copilot or the canvas you generate. Run them for a quick sanity check, or skip them.
+Open `starter/canvas-contract.md` and `starter/prepared-items.json`. Copy them to a working folder if you don't want to edit the starter files.
 
-From the repository root:
+**Optional:** the starter has hand-built JavaScript that encodes the contract rules, with tests. It doesn't test Copilot or your canvas. If you have Node.js 18 or later, run it from the repository root:
 
 ```bash
 cd sessions/session-m3-01-copilot-app-canvases/lab/starter
 npm test
 ```
 
-Expected result:
-
-```text
-tests 4
-pass 4
-fail 0
-```
-
-Open `canvas-contract.md`, `prepared-items.json`, and `demo-runbook.md`. Copy them to a working folder if you don't want to edit the starter files.
+Expected result: `tests 4`, `pass 4`, `fail 0`.
 
 ## Time plan
 
 | Part | Work | Time |
 | --- | --- | --- |
-| 1 | Check the contract | 15 min |
-| 2 | Optional scaffolding tests | 5 min |
-| 3 | Create the canvas | 30 min |
-| 4 | Make two visible state changes | 25 min |
-| 5 | Check rejection and recovery | 25 min |
-| 6 | Inspect and hand off | 20 min |
+| 1 | Review the contract | 20 min |
+| 2 | Create the canvas | 30 min |
+| 3 | Make two accepted changes | 20 min |
+| 4 | Test the refusal in the panel and through Copilot, then fix | 30 min |
+| 5 | Swap, inspect, and clean up | 20 min |
 
-## Part 1: Check the contract (15 minutes)
+## Part 1: Review the contract (20 minutes)
 
-1. Pick project or user scope.
-2. Check that all data comes from `prepared-items.json`.
-3. Review every state field, human action, agent capability, and validation rule in `canvas-contract.md`.
+Read `canvas-contract.md` and `prepared-items.json`. Write short answers to these questions:
 
-The contract must keep these rules:
+1. Which human actions have no matching agent capability? Why might that be deliberate?
+2. Which prepared item will the evidence rule reject? What must happen before it can move to `ready`?
+3. What does the contract **not** enforce? Would you add a rule for it?
+4. Which capability would you refuse to add, and why?
 
-- statuses are `planned`, `in-progress`, `review`, and `ready`;
-- one update changes one named item;
-- `ready` requires non-empty evidence;
-- unknown items and statuses are rejected;
-- no external system is connected.
+Then pick **repository scope** (`.github/extensions`) if you can create files there. Otherwise pick **user scope** (`~/.copilot/extensions`).
 
-**Checkpoint 1:** A peer can explain the contract without adding verbal requirements.
+**Checkpoint 1:** A peer can explain the contract from the document alone. Compare your answers with `solution/contract-review.md`.
 
-## Part 2: Optional scaffolding tests (5 minutes)
+## Part 2: Create the canvas (30 minutes)
 
-```bash
-npm test
-```
-
-Map each test in `test/canvas-contract.test.mjs` to a contract rule. If the tests fail, reset your copy from `lab/starter/` or skip this part. The canvas doesn't depend on them.
-
-**Checkpoint 2:** Your group can name the planned rejection.
-
-## Part 3: Create the canvas (30 minutes)
+First, see what already exists. In the app sidebar, click **Customize**, then **Browse**, and select **Canvas** in the dropdown. Note one canvas that comes with a plugin. Don't install anything for this lab.
 
 Open a Copilot app session and run:
 
 ```text
 /create-canvas
 
-Create a delivery-readiness canvas from @prepared-items.json.
+Create a task board canvas from @prepared-items.json.
 Use the contract in @canvas-contract.md.
-People can add evidence and update one item.
-Copilot can read the board, update one named item, and list review flags.
-Reject unknown items or statuses. Require evidence before ready.
+People can add evidence, set the status of one item, and set or clear its review flag.
+Copilot can read the board, update the status of one named item, and list flagged items.
+Copilot cannot add evidence.
+Reject unknown items or statuses. Require evidence before ready, for people and for Copilot.
 Do not connect external systems.
 ```
 
-Choose **project scope** (the docs call it repository scope) if you can create files under `.github/extensions`. Otherwise choose **user scope**.
+Choose the scope you picked in Part 1.
 
-Find the generated directory (`.github/extensions/<name>/` or `~/.copilot/extensions/<name>/`). Expect a `package.json` and an entry file such as `extension.mjs`, and possibly JSON state. The exact layout can differ, so write down what you see.
+Find the generated directory (`.github/extensions/<name>/` or `~/.copilot/extensions/<name>/`). Expect a `package.json`, a main file such as `extension.mjs`, and maybe a JSON file with the board's saved data. **The exact layout can differ**, so write down what you see.
 
-Read the entry file for state, visible controls, and agent-callable capabilities. Check `package.json` for dependencies you didn't ask for. Ask Copilot to remove anything outside the contract.
+Read the main file. Find the board's data fields, the panel controls, and the actions Copilot can call. Check `package.json` for dependencies you didn't ask for. Ask Copilot to remove anything outside the contract.
 
-**Checkpoint 3:** The canvas shows all three prepared items and no extra capability.
+**Checkpoint 2:** The canvas shows all three prepared items, the controls the contract lists, and no extra capability.
 
-## Part 4: Make two visible state changes (25 minutes)
+## Part 3: Make two accepted changes (20 minutes)
 
-**Change A, direct action.** Move `WEB-318` from `review` to `ready`. It succeeds because the item already has evidence.
+**Change A, person.** Use the panel control to move `WEB-318` from `review` to `ready`. It succeeds because the item already has evidence.
 
-**Change B, agent-requested action.** Ask Copilot:
+**Change B, agent.** Ask Copilot:
 
 ```text
 Move API-204 from in-progress to review. Change only that item.
@@ -108,75 +90,71 @@ Check that:
 - `WEB-318` is `ready`;
 - `API-204` is `review`;
 - `DOC-101` is still `planned`;
-- the visible state and the response agree.
+- the panel and Copilot's response agree.
 
-**Checkpoint 4:** One human action and one agent request changed the same state without breaking the contract.
+**Checkpoint 3:** You and Copilot each changed one item on the same board, and nothing else moved.
 
-## Part 5: Check rejection and recovery (25 minutes)
+## Part 4: Test the refusal in the panel and through Copilot, then fix (30 minutes)
 
-Request:
+**Through Copilot.** Ask Copilot:
 
 ```text
 Move DOC-101 to ready.
 ```
 
-Expected result:
+The change must be rejected with a message that names the evidence rule, for example `Rejected: evidence is required before ready`. Your canvas may word it differently. `DOC-101` stays `planned`.
 
-```text
-Rejected: evidence is required before ready.
-```
+**In the panel.** Use the status control to set `DOC-101` to `ready`. The same rule must reject it.
 
-`DOC-101` stays `planned`. Now add this synthetic evidence:
+If either one accepts the change, stop. Ask Copilot to add the evidence rule where it's missing, then repeat both tests. **A rule that works in only one place is a bug.**
+
+**Fix.** Add this evidence to `DOC-101` in the panel:
 
 ```text
 docs://operator-guide-review
 ```
 
-Retry the same status change. It succeeds.
+Then ask Copilot to retry `Move DOC-101 to ready.` It succeeds.
 
-Record the state before the request, the rejection text, the evidence you added, and the final accepted state.
+Record, for each test, the item's status before, the rejection message, the evidence you added, and the final status. `solution/demo-evidence.md` shows one way to write it.
 
-If the first request succeeds, stop. Restore the validation rule and repeat the case.
+**Checkpoint 4:** The panel and Copilot both refused the change, a person supplied the evidence, and the rule is unchanged.
 
-**Checkpoint 5:** Recovery corrected the data and kept the rule.
-
-## Part 6: Inspect and hand off (20 minutes)
+## Part 5: Swap, inspect, and clean up (20 minutes)
 
 Swap canvases with another group. Inspect:
 
-- artifact location and scope;
-- state and defaults;
-- visible human actions;
-- agent-callable capabilities;
-- rejection and recovery records;
-- dependencies and persisted data.
+- extension location and scope;
+- data fields and starting values;
+- panel controls;
+- actions Copilot can call;
+- your change record;
+- dependencies and saved data files.
 
-Fix contract mismatches, then compare the final state with `../solution/final-state.json`.
+Fix contract mismatches, then compare the final board with `solution/final-state.json`.
 
-**Checkpoint 6:** The canvas matches the contract.
+When you're done, **delete the extension directory** you found in Part 2. The contract makes the canvas training-only.
 
-You're done when another person can identify the extension scope, the fixed contract, the starting state, both accepted changes, and the rejected change with its recovery.
+**Checkpoint 5:** Another person can name the scope, the contract, both accepted changes, and both refusals with the fix.
 
 ## Troubleshooting
 
 | Issue | Response |
 | --- | --- |
-| Project scope is blocked | Use user scope. |
+| Repository scope is blocked | Use user scope. |
 | Generated actions exceed the contract | Remove them before testing. |
-| State and agent response disagree | Stop and inspect the shared artifact. |
-| Local tests fail before edits | Restore the starter files, or skip Part 2. |
-| `ready` accepts empty evidence | Fix the rule before review. |
-
-The worked contract and final state are in `../solution/`.
+| The panel and Copilot's response disagree | Stop and open the saved data file in the extension directory. |
+| `ready` is accepted without evidence | Add the rule where it's missing and rerun Part 4. |
+| `npm test` fails before any edits | Restore the starter files, or skip the optional tests. |
 
 ## Optional variant: Feature Workbench
 
-Optional. Skip it unless you finish early or your trainer assigns it.
+Skip it unless you finish early or your trainer assigns it. It's a paper exercise. You don't build a second canvas.
 
 1. Open `starter/feature-workbench-contract.md`.
-2. Load the synthetic checks from `starter/feature-workbench-sample.json`.
-3. Decide whether `FEAT-204` should pass the test gate.
-4. Record the required check that blocks the decision.
+2. Read the made-up CI results in `starter/feature-workbench-sample.json`.
+3. Decide whether `FEAT-204` is ready to merge.
+4. Name the required check that blocks the decision.
 5. Compare your review with `solution/feature-workbench-solution.md` and `solution/feature-workbench-final-state.json`.
 
-The canvas may propose `pass`, `hold`, or `rerun`. A human reviewer records the final decision. Don't connect a live CI system, merge code, or trigger deployment.
+In the contract, the agent may propose `pass`, `hold`, or `rerun`, but only a person records the final decision. Don't connect a live CI system, merge code, or trigger deployment.

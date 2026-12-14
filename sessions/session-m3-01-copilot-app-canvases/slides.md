@@ -3,26 +3,40 @@ marp: true
 theme: ghcp-ttt
 paginate: true
 header: 'GitHub Copilot Train-the-Trainer'
-footer: 'Session M3-01: Copilot App & Canvases'
+footer: 'Session M3-01: Copilot App, Plugins & Canvas Extensions'
 ---
 
 <!-- _class: lead -->
 # Canvas extensions
-## Define the contract, state, and allowed actions
+## Define the data, the allowed actions, and the rules
+
+---
+# Agenda
+
+| Time | Topic |
+| --- | --- |
+| 0:00 | Outcome and when to use a canvas |
+| 0:08 | Terms, boundaries, and generated files |
+| 0:16 | Contracts, capabilities, and validation |
+| 0:28 | Live demo: two accepted changes |
+| 0:40 | Refusals in the panel and through Copilot, and the fix |
+| 0:46 | Review the generated extension |
+| 0:50 | Pros, cons, and limits |
+| 0:56 | Lab handoff |
 
 ---
 # Today's outcome
 
-Build one delivery-readiness canvas in the Copilot app.
+Review one contract, then build a task board canvas from it in the Copilot app.
 
 Record:
 
-- the contract;
-- one direct update;
-- one agent-requested update;
-- one rejected update and its recovery.
+- one change by a person in the panel;
+- one change by the agent;
+- one invalid change, refused **in the panel and through Copilot**;
+- the fix.
 
-You need the Copilot app and the built-in `/create-canvas` skill. If project scope is unavailable, use user scope.
+You need the Copilot app and the built-in `/create-canvas` skill. If repository scope is unavailable, use user scope.
 
 ---
 # Choose the right customization
@@ -33,47 +47,47 @@ You need the Copilot app and the built-in `/create-canvas` skill. If project sco
 | Repeatable procedure | Skill |
 | Specialist behavior | Custom agent |
 | External tool or data | MCP server |
-| Shared interactive artifact | Canvas |
+| A board or plan you and the agent both edit | Canvas |
 | Packaged customizations | Plugin |
 
-Use a canvas when people and an agent need to inspect or change the same visible state.
+Use a canvas when people and an agent need to see or change the same data.
 
-Compare with [M3-03](../session-m3-03-mcp-servers/README.md), [M3-04](../session-m3-04-custom-agents/README.md), and [M3-05](../session-m3-05-agent-skills/README.md): a skill gives know-how, a custom agent gives a role, an MCP server gives reach. A canvas gives a shared surface.
+From M3-03 to M3-05: a skill gives know-how, a custom agent gives a role, an MCP server connects outside tools. A canvas gives you and the agent one panel to work in.
 
 ---
 # Terms
 
 | Term | Meaning |
 | --- | --- |
-| **Canvas extension** | A shared, interactive panel in the Copilot app for one work artifact: a board, plan, checklist, or dashboard |
-| **Agent-callable capability** | A named action the agent can call on the canvas, such as `move_card`. Each has an input schema |
+| **Canvas extension** | A shared, interactive panel in the Copilot app for one piece of work: a board, plan, checklist, or dashboard |
+| **Agent-callable capability** | A named action the agent can call on the canvas, such as `move_card`, with a defined list of inputs |
 | **Human action** | A control in the panel: button, card, or filter |
-| **Plugin** | A package that can ship a canvas with skills or MCP servers. You install it from **Customize > Canvas** |
+| **Plugin** | A package that can ship a canvas with skills or MCP servers. Find canvases under **Customize → Browse → Canvas** |
 
-People and the agent change the **same state**. Capabilities are generated from your prompt, and you can ask the agent to add, remove, or revise them.
+People and the agent change the **same data**. Capabilities are generated from your prompt, and you can ask the agent to add, remove, or revise them.
 
 ---
 # Boundaries
 
 | A canvas is | A canvas is not |
 | --- | --- |
-| A visible, shared working surface | The system of record |
+| A visible panel you and the agent share | The system that owns the data, such as your issue tracker |
 | Limited to the capabilities you list | A way to give the agent broad access |
 | Editable by a person and the agent | A replacement for review |
 
-**A capability is the agent's whole reach.** If the contract does not list it, remove it. Dependencies and persisted data come with the extension, so read them before you keep it.
+**The capabilities are everything the agent can do on the canvas.** If the contract doesn't list one, remove it. Dependencies and saved data files come with the extension, so read them before you keep it.
 
 ---
 # Canvas anatomy
 
 ```text
-shared state
+board data
   ├─ human actions in the interface
   ├─ agent-callable capabilities
   └─ validation before every change
 ```
 
-The **contract** is a short document you write first. It names all four parts. Copilot generates the extension from the contract, and you check the result against it.
+The **contract** is a one-page document that names all four parts. Write or review it before you generate anything. Copilot generates the extension from it, and you check the result against it.
 
 ---
 # Generated files
@@ -82,26 +96,26 @@ Scope decides where the extension lives:
 
 | Scope | Path |
 | --- | --- |
-| Project (repository) | `.github/extensions/<name>/` |
+| Repository | `.github/extensions/<name>/` |
 | User | `~/.copilot/extensions/<name>/` |
 
 Docs describe a typical layout. **Check what Copilot actually generated.**
 
 - `package.json`: metadata and dependencies
-- an entry file such as `extension.mjs`: canvas behavior, capabilities, validation
-- optional JSON under `artifacts/`: persisted state
+- a main file such as `extension.mjs`: canvas behavior, capabilities, validation
+- optional JSON under `artifacts/`: saved data
 
-Read the entry file against the contract. Check `package.json` for packages you did not ask for.
+Read the main file against the contract. Check `package.json` for packages you did not ask for.
 
 ---
-# Write the contract first
+# What a contract answers
 
 A contract is one page. Answer five questions:
 
 | Part | Question |
 | --- | --- |
-| State | What does the canvas hold, and what are the defaults? |
-| Vocabulary | Which values are allowed (statuses, types, roles)? |
+| Data | What does the canvas hold, and what are the starting values? |
+| Allowed values | Which values are allowed (statuses, types, roles)? |
 | Human actions | What can a person do in the panel? |
 | Agent capabilities | What can the agent call, with which inputs? |
 | Validation | Which changes get rejected, and with what message? |
@@ -109,28 +123,18 @@ A contract is one page. Answer five questions:
 If you can't answer one, the prompt isn't ready.
 
 ---
-# Design capabilities as the agent's whole reach
+# Design capabilities as everything the agent can do
 
 Good capabilities are:
 
 - **named** for one verb and one object, such as `update_item`;
-- **typed**, with an input schema that lists required fields;
+- **specific about inputs**, listing each required field and its type;
 - **narrow**, so one call changes one thing;
 - **read-only** when the agent only needs to look.
 
-Avoid `manage_project`, free-form commands, and anything that writes outside the canvas.
+Avoid `manage_project`, free-form commands, deployments, credentials, and anything that writes outside the canvas.
 
----
-# Keep authority narrow
-
-| Usually fine | Out of scope |
-| --- | --- |
-| Read the current state | Deployments |
-| Update one named item | External writes |
-| List items by a flag | Credentials |
-| Add a note or evidence | Hidden data imports |
-
-If a capability has no use in your workflow, remove it. Each one is something the agent can do without asking.
+Each capability is something the agent can do without asking. **If your workflow doesn't need it, remove it.**
 
 ---
 # Validate before every change
@@ -141,20 +145,22 @@ Common rules:
 
 - the item exists;
 - the value is in the allowed list;
-- the transition is legal from the current state;
+- the move is allowed from the current status, such as no jump from `planned` to `ready`;
 - required fields are present, such as evidence or an owner.
 
-On failure: **leave the state unchanged and name the rule** in the message.
+On failure: **change nothing and name the rule** in the message.
+
+The lab contract skips transition order on purpose. Spot it when you review the contract.
 
 ---
-# One state, two paths
+# One board, two ways to change it
 
-| Path | What to check |
+| Who acts | What to check |
 | --- | --- |
-| Human control | The visible state changes at once |
-| Agent capability | The call's response matches what the canvas shows |
+| A person, in the panel | The panel updates at once |
+| Copilot, through a capability | Copilot's reply matches what the panel shows |
 
-Test both paths with the same rule. If the response and the screen disagree, stop and read the persisted state before you go on.
+Test **each rule both ways**. Generated code can check a rule in the agent capability and forget the panel control, or the reverse. If Copilot's reply and the panel disagree, stop and open the saved data file before you go on.
 
 ---
 # Rejection is part of the design
@@ -180,7 +186,7 @@ When a change is rejected:
 2. retry the same change;
 3. check that it is now accepted.
 
-Don't loosen the rule to get past it. Record the state before, the rejection, the correction, and the state after.
+Don't loosen the rule to get past it. Record the status before, the refusal, the fix, and the status after.
 
 ---
 # Write the prompt from the contract
@@ -192,34 +198,23 @@ Create a <name> canvas from @<data file>.
 Use the contract in @<contract file>.
 People can <human actions>.
 Copilot can <capabilities, with inputs>.
-Reject <invalid cases>. Require <field> before <state>.
+Reject <invalid cases>. Require <field> before <status>.
 Do not connect external systems.
 ```
 
-Name the data, the contract, the allowed actions, the rejections, and the limits. Use project scope if `.github/extensions` is allowed. Otherwise use user scope.
+Name the data, the contract, the allowed actions, the rejections, and the limits. Use repository scope if `.github/extensions` is allowed. Otherwise use user scope.
 
 ---
 # Review the generated extension
 
 Treat it like code from a new teammate. Check:
 
-- state fields and defaults;
+- data fields and starting values;
 - visible actions;
 - agent-callable capabilities;
-- dependencies and persisted data.
+- dependencies and saved data files.
 
 **Keep** what the contract asks for. **Revise** what is close. **Remove** the rest.
-
----
-# Test the rules outside Copilot
-
-You can test validation logic in plain code, with no canvas at all.
-
-- A small module encodes the rules.
-- Unit tests check each rule and each rejection message.
-- The generated canvas must give the same answers.
-
-This tests **your contract**, not Copilot. The real check is the generated canvas against the contract.
 
 ---
 # Where canvases fit
@@ -238,33 +233,26 @@ Ask: "What breaks if this stays in chat?"
 
 | Pros | Cons and limits |
 | --- | --- |
-| **Visible state** you can inspect and steer | Canvases are new. Behavior and docs may change |
-| People and agent share one artifact | Generated code needs review like any code |
-| State survives turns and handoffs | A canvas is not a system of record |
-| Capabilities limit what the agent can call | Needs the Copilot app. Project scope needs write access to `.github/extensions` |
+| **Visible data** you can check and correct | Canvases are new. Behavior and docs may change |
+| People and the agent work on one board | Generated code needs review like any code |
+| Data stays between chat turns and when someone else takes over | The canvas doesn't own the data |
+| Capabilities limit what the agent can call | Needs the Copilot app. Repository scope needs write access to `.github/extensions` |
 
 Check the current docs before you teach.
 
 ---
-# Source of truth
-
-The canvas is a working artifact, not a system of record.
-
-If another system owns the data, label the canvas as a projection and keep external writes out of scope.
-
----
 # In the lab
 
-You apply these ideas to one synthetic **delivery-readiness board**:
+You apply these ideas to a **task board** with three made-up items:
 
-- items move through `planned`, `in-progress`, `review`, and `ready`;
-- the agent can read the board, update one named item, and list review flags;
-- `ready` needs evidence.
+- items have a status: `planned`, `in-progress`, `review`, or `ready`;
+- the agent can read the board, update one item's status, and list flagged items;
+- only a person can add evidence, and `ready` needs evidence.
 
-You record one direct change, one agent change, one rejection, and one recovery.
+You review the contract, build the canvas, test the evidence rule in the panel and through Copilot, and delete the canvas at the end.
 
 ---
 <!-- _class: divider -->
 # Lab handoff
 
-Use one contract and one prepared data set for the full two hours.
+Use one contract and one prepared data set for the full two hours. Pairs work well: one person drives the app, the other reviews against the contract.

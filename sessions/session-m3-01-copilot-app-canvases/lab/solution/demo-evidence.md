@@ -1,41 +1,40 @@
-# Completed demo record
+# Prepared demo record
 
-## Route
+A worked record of the lab's changes on the lab board. Use it when the live canvas isn't available, and say that it's prepared.
 
-- Access route: approved sandbox
-- Data: `prepared-items.json`
-- External systems: none
+Data: `starter/prepared-items.json`. External systems: none.
 
-## Accepted change 1
+## Accepted change 1: person, panel control
 
-- Actor: human through a visible control
 - Item: `WEB-318`
 - Before: `review`
 - After: `ready`
-- Evidence present: `preview://empty-state`
+- Evidence already present: `preview://empty-state`
 
-## Accepted change 2
+## Accepted change 2: agent capability
 
-- Actor: agent-requested capability
+- Request: "Move API-204 from in-progress to review. Change only that item."
 - Item: `API-204`
 - Before: `in-progress`
 - After: `review`
 - Other items changed: none
 
-## Rejection
+## Rejection through the agent
 
-- Request: move `DOC-101` to `ready`
+- Request: "Move DOC-101 to ready."
 - Result: `Rejected: evidence is required before ready`
-- State after rejection: `planned`
+- `DOC-101` after: `planned`
+
+## Rejection through the panel
+
+- Action: set `DOC-101` to `ready` with the status control
+- Result: the same evidence rule rejects the change
+- `DOC-101` after: `planned`
 
 ## Recovery
 
-- Correction: add `docs://operator-guide-review`
-- Retry: move `DOC-101` to `ready`
-- Result: accepted
-- Rule removed or weakened: no
+1. A person adds `docs://operator-guide-review` to `DOC-101` in the panel. The agent has no capability to add evidence.
+2. The agent retries "Move DOC-101 to ready."
+3. Result: accepted. `DOC-101` is `ready`.
 
-## Human decision
-
-- Decision: approve
-- Reason: final state matches the contract and the rejection left state unchanged.
+The evidence rule is unchanged. The final board matches `final-state.json`.

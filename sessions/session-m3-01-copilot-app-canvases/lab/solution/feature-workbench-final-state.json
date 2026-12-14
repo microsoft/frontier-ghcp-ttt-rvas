@@ -2,7 +2,6 @@
   "featureId": "FEAT-204",
   "proposal": "hold",
   "reviewerDecision": "hold",
-  "reviewer": "Morgan Lee",
   "blockingChecks": [
     "integration-tests"
   ],

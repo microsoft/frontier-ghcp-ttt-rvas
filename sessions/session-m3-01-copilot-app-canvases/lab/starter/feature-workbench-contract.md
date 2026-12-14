@@ -2,28 +2,28 @@
 
 ## Purpose
 
-Review synthetic CI results for one feature and prepare a human test-gate
-decision. This variant does not connect to a repository or CI service.
+Review made-up CI results for one feature and help a person decide whether it's
+ready to merge. This variant does not connect to a repository or CI service.
 
-## Shared state
+## Workbench data
 
 | Field | Rule |
 | --- | --- |
 | `featureId` | Fixed to `FEAT-204` |
 | `checks` | Read from `feature-workbench-sample.json` |
 | `proposal` | `pass`, `hold`, or `rerun` |
-| `reviewerDecision` | Set only by the named human reviewer |
+| `reviewerDecision` | Set only by a person |
 | `evidence` | Names the required checks and their observed results |
 
 ## Human actions
 
 - Acknowledge a check result.
-- Request a gate evaluation.
+- Ask the agent for a merge recommendation.
 - Record the final decision and rationale.
 
 ## Agent-callable capabilities
 
-- Read the synthetic check list.
+- Read the CI check list.
 - List failed or missing required checks.
 - Propose `pass`, `hold`, or `rerun`.
 
@@ -36,5 +36,5 @@ decision. This variant does not connect to a repository or CI service.
 
 ## Boundary
 
-Use the supplied synthetic JSON only. The workbench cannot merge code, trigger a
+Use only the supplied JSON. The workbench cannot merge code, trigger a
 workflow, deploy software, or call an external system.

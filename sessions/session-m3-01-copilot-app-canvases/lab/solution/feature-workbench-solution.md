@@ -1,6 +1,6 @@
 # Optional Feature Workbench solution
 
-## Gate review
+## Merge review
 
 - **Feature:** `FEAT-204`
 - **Proposal:** `hold`
@@ -16,8 +16,8 @@ the integration suite.
 
 ## Safe next action
 
-Keep the feature out of the gate. After a synthetic rerun reports all required
-checks as passed, request a new evaluation. Keep both result records.
+Don't merge the feature yet. After a rerun reports all required
+checks as passed, ask for a new recommendation. Keep both result records.
 
 ## Boundary review
 
