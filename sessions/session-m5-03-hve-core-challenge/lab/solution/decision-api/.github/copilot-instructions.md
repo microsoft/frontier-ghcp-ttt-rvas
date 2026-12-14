@@ -7,7 +7,7 @@ description: "Repository context for HVE agents working on the Engineering Decis
 ## Project context
 
 This Express service captures structured engineering decisions. HVE agents must
-keep the first slice limited to decision creation and preserve the health route.
+keep the first version limited to decision creation and preserve the health route.
 
 ## Architecture and delivery boundary
 

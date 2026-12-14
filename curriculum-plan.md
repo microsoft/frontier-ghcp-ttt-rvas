@@ -93,7 +93,7 @@ All Module 4 sessions need M1-01 to M1-03 and M2-01 to M2-02.
 | --- | --- | --- | --- |
 | Session M5-01 | [Brady's Squad: Human-Led AI Teams](sessions/session-m5-01-squad-orchestration/README.md) (optional) | M1-01 to M1-03, M2-01 to M2-04, M3-01 to M3-05 | 3 hrs |
 | Session M5-02 | [Spec Kit: Specification-Driven Development](sessions/session-m5-02-spec-kit/README.md) | M1-01 to M1-03, M2-01 to M2-04, M3-01 to M3-05 | 3 hrs 30 min |
-| Session M5-03 | [HVE Core: Evidence-Led Delivery with RPI](sessions/session-m5-03-hve-core-challenge/README.md) | M1-01 to M1-03, M2-01 to M2-04, M3-03 to M3-04 | 4 hrs |
+| Session M5-03 | [HVE Core: From Research to Reviewed Code with RPI](sessions/session-m5-03-hve-core-challenge/README.md) | M1-01 to M1-03, M2-01 to M2-04, M3-03 to M3-04 | 4 hrs |
 
 ### Module 6: Advanced Topics & Capstone
 

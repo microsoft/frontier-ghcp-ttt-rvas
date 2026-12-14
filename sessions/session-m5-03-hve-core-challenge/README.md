@@ -2,7 +2,7 @@
 description: "Overview of the HVE Core RPI challenge, with optional customization and product agents"
 ---
 
-# Session M5-03: HVE Core: Evidence-led delivery with RPI
+# Session M5-03: HVE Core: From research to reviewed code with RPI
 
 **Module:** Structured Agent Frameworks
 
@@ -44,7 +44,7 @@ A framework adds files, steps, and tokens. Use one when it fixes a problem you c
 * Run direct HVE Research, Plan, Implement, and Review phases and read each
   `.copilot-tracking/` file.
 * Compare direct phase prompts with the combined `/rpi` and its Follow-up step.
-* Deliver and review one containerized API slice.
+* Build and review one API endpoint that runs in a container.
 * Optional: add project context, an `applyTo` coding instruction, and a custom agent, and check that each is active.
 * Optional: use PRD Builder to refine the story and criteria.
 * Optional: compare the HVE result with a single agent on the same task.

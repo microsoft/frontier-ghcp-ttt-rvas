@@ -77,7 +77,7 @@ Learners without Copilot access should start Module 7 once they have it.
 | --- | ----------------------------------------------------------------------------------------- | ----------- | ---------- | ------------------------------------------------------------------------------------------------------------------ |
 | M5-01  | [Brady's Squad: Human-Led AI Teams](sessions/session-m5-01-squad-orchestration/)             | Advanced    | 3 hrs      | Runs Squad in the Copilot CLI, steers a team of agents, and compares it with a single agent. |
 | M5-02  | [Spec Kit: Specification-Driven Development](sessions/session-m5-02-spec-kit/)              | Advanced    | 3.5 hrs    | Specifies and clarifies a feature with Spec Kit, implements it in stages, runs convergence checks, and updates the specification. |
-| M5-03  | [HVE Core: Evidence-Led Delivery with RPI](sessions/session-m5-03-hve-core-challenge/)       | Advanced    | 4 hrs      | Uses HVE Research, Plan, Implement, Review, and Follow-up to develop one API feature and submit it for a human decision. |
+| M5-03  | [HVE Core: From Research to Reviewed Code with RPI](sessions/session-m5-03-hve-core-challenge/)       | Advanced    | 4 hrs      | Uses HVE Research, Plan, Implement, Review, and Follow-up to develop one API feature and submit it for a human decision. |
 
 ### Module 6: Advanced Topics & Capstone (Advanced)
 

@@ -1,6 +1,6 @@
 ---
 name: Decision API Reviewer
-description: "Reviews the decision-create slice against its product, API, test, and container criteria"
+description: "Reviews the decision-create endpoint against its product, API, test, and container criteria"
 tools:
   - read_file
   - grep_search

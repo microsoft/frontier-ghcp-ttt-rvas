@@ -4,8 +4,7 @@ description: "Index and final human handoff for the HVE core challenge"
 
 # HVE challenge handoff
 
-Keep the detailed evidence in the HVE artifacts and platform output. This file
-only points reviewers to those records and captures the final handoff.
+Don't copy the HVE files here. List their paths and write your decision.
 
 ## Artifact index
 
@@ -26,4 +25,4 @@ only points reviewers to those records and captures the final handoff.
 
 ## Next action
 
-* Replace this line with the next owned action.
+* Replace this line with the next step, and who does it.

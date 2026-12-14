@@ -93,7 +93,7 @@ Expected files, with `<date>` and `<task>` filled in by HVE:
 Then show the combined form without running a second feature:
 
 ```text
-/rpi task="<bounded task>"
+/rpi task="<one small, clear task>"
 ```
 
 Combined RPI writes the same kinds of files under one task name, and the mode you
@@ -150,7 +150,7 @@ cites the output. Learners don't copy it into the handoff. No live backlog write
 
 Show one valid create request, a duplicate whose title uses different case, and a
 malformed JSON response. Then show the test and runtime stages in the Dockerfile.
-Keep the RPI artifact chain open beside the code so learners can trace the
+Keep the four phase files open beside the code so learners can trace the
 implementation back to product decisions.
 
 ## Coaching prompts

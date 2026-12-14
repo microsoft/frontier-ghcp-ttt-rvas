@@ -358,7 +358,7 @@ not enough.
 
 ---
 
-# Compare implementation with accepted artifacts
+# Compare the code with the spec, plan, and tasks
 
 ```text
 /speckit-converge
@@ -389,7 +389,7 @@ Use it to inspect the local Spec Kit environment and available tools.
 
 It does not check whether the implementation meets the specification.
 Use tests, review, `/speckit-analyze`, and `/speckit-converge` to compare the
-accepted artifacts and implementation.
+code with the spec, plan, and tasks.
 
 ---
 

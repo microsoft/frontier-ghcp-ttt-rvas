@@ -1,5 +1,5 @@
 ---
-description: "Phased HVE learning path from Copilot fundamentals through evidence-led RPI delivery"
+description: "Phased HVE learning path from Copilot fundamentals through reviewed code with HVE RPI"
 ---
 
 # Track: HVE Engineering
@@ -40,7 +40,7 @@ Prepare for the HVE Core challenge. Learners build Copilot, context, review, MCP
 | 7 | M2-04 | [Copilot for Code Review & Pull Requests](../sessions/session-m2-04-code-review-prs/README.md) | 3 hrs |
 | 8 | M3-03 | [MCP Servers & Custom Tool Integration](../sessions/session-m3-03-mcp-servers/README.md) | 3 hrs |
 | 9 | M3-04 | [Custom Agents & Agent Profiles](../sessions/session-m3-04-custom-agents/README.md) | 3 hrs |
-| 10 | M5-03 | [HVE Core: Evidence-Led Delivery with RPI](../sessions/session-m5-03-hve-core-challenge/README.md) | 4 hrs |
+| 10 | M5-03 | [HVE Core: From Research to Reviewed Code with RPI](../sessions/session-m5-03-hve-core-challenge/README.md) | 4 hrs |
 
 ## Optional
 

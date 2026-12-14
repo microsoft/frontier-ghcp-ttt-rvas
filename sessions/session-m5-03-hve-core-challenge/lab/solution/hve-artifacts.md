@@ -1,5 +1,5 @@
 ---
-description: "Trainer reference for the HVE RPI, customization, and PRD Builder artifact chain"
+description: "Trainer reference for the HVE RPI phase files, customization, and PRD Builder output"
 ---
 
 # HVE artifact reference
@@ -25,7 +25,7 @@ record the paths and decisions produced by their own HVE run.
 | Phase | Files | Exit check |
 |-------|-------|------------|
 | Route behavior | `src/routes/decisions.js`, `src/index.js` | Focused HTTP tests pass |
-| Contract tests | `tests/decisions.test.js` | Every supplied criterion has evidence |
+| Contract tests | `tests/decisions.test.js` | Every acceptance criterion has a passing test |
 | Container | `Dockerfile`, `.dockerignore`, container test | Tested source reaches non-root runtime |
 | Review | HVE review artifact | Human chooses approve, request changes, or pause |
 
@@ -34,12 +34,12 @@ Builder, and the approved implementation path.
 
 ## Customization reference
 
-* Repository context keeps every HVE agent inside the create-only slice.
+* Repository context keeps every HVE agent inside the create-only scope.
 * The JavaScript/API instruction applies stable envelopes, app-instance state, and
   HTTP-level tests to matching files.
-* Decision API Reviewer reads evidence and returns findings before a criterion table.
+* Decision API Reviewer lists its findings first, then a table of criteria with pass or fail.
 
-Activation is proven when a later artifact cites or applies one of those rules.
+It's active if a later phase file uses one of those rules.
 
 ## PRD Builder reference
 
@@ -75,6 +75,6 @@ command results as `not run`; never infer a pass.
 
 ## Combined RPI comparison
 
-Direct phase prompts expose and gate each handoff. Combined `/rpi` orchestrates
-the same phases and uses Follow-up after Review. Follow-up routes defects or
-missing evidence without silently expanding the approved implementation.
+Direct prompts stop after each phase so you can review. Combined `/rpi` runs them
+in a row. After Review, Follow-up sends each problem back to the right phase
+without adding new scope.

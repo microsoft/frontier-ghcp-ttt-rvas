@@ -1,5 +1,5 @@
 ---
-description: "HVE Core challenge contract from product intent through reviewed implementation"
+description: "What to build in the HVE Core challenge and how you know you are done"
 ---
 
 # HVE Core challenge brief
@@ -24,7 +24,7 @@ Complete these stages in order:
   Validate the API and container, inspect the changes and review artifacts, and
   record the human decision.
 
-After Review, explain how combined `/rpi` would orchestrate the same phases and
+After Review, explain how combined `/rpi` would run the same phases and
 use Follow-up to route new work. Do not start another implementation cycle.
 
 ## Required HVE files
@@ -36,7 +36,7 @@ For the optional exercises, add `.github/copilot-instructions.md`,
 `.github/instructions/javascript-api.instructions.md`,
 `.github/agents/decision-api-reviewer.agent.md`, and the PRD Builder output.
 
-## Implementation slice
+## What to build
 
 The starter service has one green health check. Add `POST /api/decisions` without
 changing `GET /health`.
@@ -55,7 +55,7 @@ Accept a JSON object with these fields:
 Trim required strings before storage. Default an omitted status to `proposed`.
 Keep records in memory.
 
-## Observable behavior
+## What the endpoint returns
 
 * Return `201` and `{ "data": { ... } }` for a valid request.
 * Generate a unique string ID.
@@ -77,14 +77,14 @@ Do not create live work items, commit, push, merge, or open a remote pull reques
 
 Add a multi-stage Dockerfile that:
 
-* runs the complete test suite before runtime assembly;
+* runs the complete test suite before it builds the final image;
 * installs production dependencies from the lock file;
 * copies tested source into the runtime image;
 * runs as a non-root user;
 * checks `GET /health`.
 
-Use an approved local engine or trainer-managed remote build. Record unavailable
-validation as `not run`; do not infer a pass.
+Use Docker or another local container engine. If you can't build the image, write
+`not run`. Don't mark it as passed.
 
 ## Done conditions
 

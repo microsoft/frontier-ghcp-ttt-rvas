@@ -105,7 +105,7 @@ missing implementation step. Answers: `spec.md`, `plan.md`, `tasks.md`.
 
 ### 0:42 to 0:52: Implementation and convergence
 
-**Slides:** *Implementation follows the accepted tasks*, *Compare implementation with accepted artifacts*,
+**Slides:** *Implementation follows the accepted tasks*, *Compare the code with the spec, plan, and tasks*,
 *`specify check` is not compliance validation*,
 *Living specifications evolve accepted behavior*, and *Convert tasks into
 GitHub Issues*

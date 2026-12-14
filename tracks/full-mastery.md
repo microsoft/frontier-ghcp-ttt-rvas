@@ -40,7 +40,7 @@ Teach every session, for technical teams and for product and delivery teams that
 | 19 | M4-03 | [CI/CD Pipeline Debugging & Agentic Remediation](../sessions/session-m4-03-cicd-debugging-autofix/README.md) | 3 hrs |
 | 20 | M5-01 | [Brady's Squad: Human-Led AI Teams](../sessions/session-m5-01-squad-orchestration/README.md) (optional) | 3 hrs |
 | 21 | M5-02 | [Spec Kit: Specification-Driven Development](../sessions/session-m5-02-spec-kit/README.md) | 3.5 hrs |
-| 22 | M5-03 | [HVE Core: Evidence-Led Delivery with RPI](../sessions/session-m5-03-hve-core-challenge/README.md) | 4 hrs |
+| 22 | M5-03 | [HVE Core: From Research to Reviewed Code with RPI](../sessions/session-m5-03-hve-core-challenge/README.md) | 4 hrs |
 | 23 | M6-01 | [Build Reliable Agent Applications with the GitHub Copilot SDK](../sessions/session-m6-01-copilot-sdk/README.md) | 3 hrs |
 | 24 | M6-02 | [End-to-End Capstone Project](../sessions/session-m6-02-capstone/README.md) | 3 hrs |
 | 25 | M7-01 | [Work Effectively in the GitHub Copilot App](../sessions/session-m7-01-copilot-app-foundations/README.md) | 3 hrs |
